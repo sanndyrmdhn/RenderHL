@@ -1,111 +1,73 @@
-#/system/bin/sh
+#!/system/bin/sh
 
 echo "-------------------------------------------------------------"
-echo "         RenderHL OpenGL         "
+echo "         RenderHL OpenGL (NoRoot)"
 echo "-------------------------------------------------------------"
-echo "                   "
+echo ""
 echo "Created By : sanndyrmdhn"
-echo "                   "
-echo "⢀⢀⢀⢀⢀⢀⢀⢀⢀⢀⢀⢀⣀⡀⢀⢀⢀⢀⢀⢀⢀⢀"
-echo "⢀⢀⢀⢀⢀⢀⢀⡤⠒⠋⠉⠁⢀⠉⠉⠑⠲⢄⡀⢀⢀⢀"
-echo "⢀⢀⢀⢀⢀⠔⢁⡠⢀⢀⢀⢀⢀⢀⢀⢀⢀⢀⠉⢢⡀⢀"
-echo "⢀⢀⢀⢠⠃⣴⡇⢀⢀⢀⢀⢀⢀⢀⢀⢀⢀⢀⢀⢀⠱⡄"
-echo "⢀⢀⢠⠃⢀⣿⣧⣀⢀⢀⣀⢀⢀⢀⢀⢀⢀⢀⢀⠈⣆⠹⡀"
-echo "⢀⢀⡸⢀⢀⠹⣶⣿⣿⣿⣿⣿⣶⣶⣶⣤⡀⢀⢀⣴⡿⢀⡇"
-echo ". ⢀⡇⢀⢀⢀⠤⣾⣿⠿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠟⠁⢀⡇"
-echo "⢀.⢱⢀⣠⣤⣶⣿⣿⣧⣉⣿⣿⡟⣃⣿⢿⡿⢀⢀⢀⢀⡇"
-echo "⢀⢀⠘⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠇⢀⢀⢀⢀⢀⡰⠁"
-echo "⢀⢀⢀⠘⣿⣿⣿⣿⣿⣏⡀⢀⣸⣿⣿⢀⢀⢀⢀⢀⡰⠃"
-echo "⢀⢀⢀⢀⠈⠻⣿⣿⣿⣿⣿⣿⣿⣿⡏⢀⢀⢀⣠⠞⠁⢀"
-echo "⢀⢀⢀⢀⢀⢀⠈⠙⠿⢿⣿⣿⣿⣿⣇⡠⠔⠊⠁⢀⢀⢀"
-echo "⢀⢀⢀⢀⢀⢀⢀⢀⢀⢀⢀⢀⢀⢀⢀⢀⢀⢀⢀⢀⢀⢀"
-echo "                   "
-sleep 3
-echo "Installing Module"
-sleep 3
-echo "Change the default Power mode to Performance mode"
-cmd settings put system cloud_schedboost_enable true
-cmd settings put system power_mode_level 0
-cmd settings put system speed_mode 1
-cmd power set-adaptive-power-saver-enabled false
-cmd power set-fixed-performance-mode-enabled true
-cmd power set-mode 0
-sleep 3
-echo "Tweak with cmd"
-cmd activity clear-debug-app
-cmd activity clear-exit-info
-cmd activity clear-watch-heap all
-cmd blob_store clear-all-blob
-cmd blob_store clear-all-sessions
-cmd wifi remove-all-suggestions
-dumpsys media.metrics --clear
-dumpsys procstats --clear
-cmd thermalservice override-status 0
-cmd activity memory-factor set 0
-cmd device_config put activity_manager low_swap_threshold_percent 1.0
-cmd accessibility stop-trace
-cmd activity logging disable-text
-cmd autofill set log_level off
-cmd display ab-logging-disable
-cmd display dmd-logging-disable
-cmd display dwb-logging-disable
-cmd input_method tracing stop
-cmd migard dump-trace false
-cmd migard start-trace false
-cmd migard stop-trace true
-cmd migard trace-buffer-size 0
-cmd miui_step_counter_service logging-disable
-cmd settings put global activity_starts_logging_enabled 0 default
-cmd statusbar tracing stop
-cmd voiceinteraction set-debug-hotword-logging false
-cmd wifi set-verbose-logging disabled -l 0
-echo "Tweak Rendering"
+echo ""
+sleep 1
+echo "Applying Universal Rendering Tweaks..."
+
+# Rendering & GPU (OpenGL)
 setprop debug.hwui.renderer skiagl
 setprop debug.renderengine.backend skiaglthreaded
 setprop debug.hwui.shadow.renderer skiagl
-setprop debug.composition.type c2d
-echo "Tweak GPU"
 setprop debug.egl.profiler 0
-setprop debug.egl.hw 1
-setprop debug.sf.hw 1
-setprop debug.egl.swapinterval 0
-setprop debug.gr.swapinterval 0
 setprop debug.egl.force_msaa false
 setprop debug.egl.force_fxaa false
 setprop debug.egl.force_taa false
-setprop debug.egl.buffcount 0
-setprop debug.performance.tuning 1
-setprop debug.perf.tuning 1
-setprop debug.graphics.game_default_frame_rate.disabled true
+setprop debug.hwui.show_dirty_regions false
+setprop debug.hwui.use_buffer_age true
+setprop debug.hwui.skip_empty_damage true
+setprop debug.hwui.skia_tracing_enabled false
+setprop debug.hwui.trace_gpu_resources false
 setprop debug.skia.threaded_mode true
-setprop debug.cpurend.vsync false
-setprop debug.gpurend.vsync false
-echo "Tweak HWUI"
-setprop debug.hwui.level 0
-setprop debug.hwui.skia_tracing_enabled false
-setprop debug.hwui.trace_gpu_resources false
-setprop debug.hwui.use_gpu_pixel_buffers false
-setprop debug.hwui.use_buffer_age false
-setprop debug.hwui.level 0
-setprop debug.hwui.skia_tracing_enabled false
-setprop debug.hwui.trace_gpu_resources false
-setprop debug.hwui.use_gpu_pixel_buffers false
-setprop debug.hwui.use_buffer_age false
-echo "Turning off Logcat"
-logcat -c
-logcat -P "$(pgrep *|sed 's/^/~/g')"
-pkill -f logcat
-cmd window logging disable
-cmd window logging disable-text
-cmd window logging stop
-echo "Tweak Memory"
-setprop debug.kill_allocating_task 1
-cmd activity memory-factor set 0
-cmd device_config put activity_manager low_swap_threshold_percent 1.0
-echo "Tweak Thermal"
-cmd thermalservice override-status 0
-cmd settings put system rt_enable_templimit false
-cmd settings put system rt_templimit_bottom 60
-cmd settings put system rt_templimit_celling 60
-echo "Succesfuly Install Module on your device"
-echo "To uninstall a module simply reboot your device."
+setprop debug.graphics.game_default_frame_rate.disabled true
+setprop debug.sf.enable_transaction_tracing false
+setprop debug.sf.enable_adpf_cpu_hint true
+
+echo "Applying Memory & Activity Tweaks..."
+cmd settings put global background_process_limit -1
+cmd settings put global cached_apps_freezer enabled
+cmd device_config put activity_manager_native_boot use_freezer true
+cmd device_config put activity_manager max_cached_processes 32
+cmd device_config put activity_manager high_res_task_snapshots false
+cmd device_config put activity_manager use_compaction true
+
+echo "Disabling Unnecessary Logging & Tracing..."
+cmd activity clear-debug-app 2>/dev/null
+cmd activity clear-exit-info 2>/dev/null
+cmd activity clear-watch-heap all 2>/dev/null
+cmd blob_store clear-all-blobs 2>/dev/null
+cmd blob_store clear-all-sessions 2>/dev/null
+dumpsys media.metrics --clear 2>/dev/null
+dumpsys procstats --clear 2>/dev/null
+
+cmd settings put global activity_starts_logging_enabled 0
+cmd settings put global wifi_verbose_logging_enabled 0
+cmd settings put global bluetooth_verbose_logging_enabled 0
+cmd settings put global wifi_scan_throttle_enabled 0
+cmd accessibility stop-trace 2>/dev/null
+cmd autofill set log_level off 2>/dev/null
+cmd display ab-logging-disable 2>/dev/null
+cmd display dmd-logging-disable 2>/dev/null
+cmd display dwb-logging-disable 2>/dev/null
+cmd input_method tracing stop 2>/dev/null
+cmd statusbar tracing stop 2>/dev/null
+cmd voiceinteraction set-debug-hotword-logging false 2>/dev/null
+cmd wifi set-verbose-logging disabled -l 0 2>/dev/null
+cmd window logging disable 2>/dev/null
+cmd window logging disable-text 2>/dev/null
+cmd window logging stop 2>/dev/null
+cmd window tracing size 0 2>/dev/null
+
+# MIUI-specific Logging (ignored on non-MIUI)
+cmd migard dump-trace false 2>/dev/null
+cmd migard start-trace false 2>/dev/null
+cmd migard stop-trace true 2>/dev/null
+cmd migard trace-buffer-size 0 2>/dev/null
+cmd miui_step_counter_service logging-disable 2>/dev/null
+
+echo "Successfully applied RenderHL OpenGL tweaks."
+echo "Note: setprop tweaks reset on reboot; settings/device_config tweaks persist."
