@@ -2,6 +2,8 @@
 rm -rf /data/system/package_cache/*
 
 # Revert persistent settings applied by service.sh
+cmd power set-fixed-performance-mode-enabled false 2>/dev/null
+cmd power set-adaptive-power-saver-enabled true 2>/dev/null
 cmd settings delete global background_process_limit 2>/dev/null
 cmd settings delete global cached_apps_freezer 2>/dev/null
 cmd device_config delete activity_manager_native_boot use_freezer 2>/dev/null

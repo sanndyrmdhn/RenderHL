@@ -1,5 +1,9 @@
+if [ "$API" -lt 31 ] 2>/dev/null; then
+    abort "! RenderHL requires Android 12+ (API 31+)"
+fi
+
 ui_print "-------------------------------------------------------------"
-ui_print "         RenderHL Vulkan         "
+ui_print "         RenderHL Vulkan v1.5"
 ui_print "-------------------------------------------------------------"
 ui_print "                   "
 ui_print "Created By : sanndyrmdhn"
@@ -18,5 +22,5 @@ ui_print "⢀⢀⢀⢀⠈⠻⣿⣿⣿⣿⣿⣿⣿⣿⡏⢀⢀⢀⣠⠞⠁⢀"
 ui_print "⢀⢀⢀⢀⢀⢀⠈⠙⠿⢿⣿⣿⣿⣿⣇⡠⠔⠊⠁⢀⢀⢀"  
 ui_print "⢀⢀⢀⢀⢀⢀⢀⢀⢀⢀⢀⢀⢀⢀⢀⢀⢀⢀⢀⢀⢀⢀"
 ui_print "                   "
-ui_print "Installing Module"
-ui_print "Install Successfully"
+ui_print "Installing Module..."
+ui_print "Installed Successfully!"

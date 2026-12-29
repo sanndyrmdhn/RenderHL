@@ -3,6 +3,11 @@ while [ "$(getprop sys.boot_completed)" != "1" ]; do
     sleep 3
 done
 
+# Power Mode (Performance)
+cmd power set-adaptive-power-saver-enabled false 2>/dev/null
+cmd power set-fixed-performance-mode-enabled true 2>/dev/null
+cmd power set-mode 0 2>/dev/null
+
 # Universal Android Activity & Memory Tweaks
 cmd settings put global background_process_limit -1
 cmd settings put global cached_apps_freezer enabled

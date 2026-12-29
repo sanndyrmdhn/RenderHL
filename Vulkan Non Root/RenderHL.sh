@@ -1,7 +1,12 @@
 #!/system/bin/sh
+SDK=$(getprop ro.build.version.sdk)
+if [ -n "$SDK" ] && [ "$SDK" -lt 31 ] 2>/dev/null; then
+    echo "RenderHL requires Android 12+ (API 31+)"
+    exit 1
+fi
 
 echo "-------------------------------------------------------------"
-echo "         RenderHL Vulkan (NoRoot)"
+echo "         RenderHL Vulkan v1.5 (NoRoot)"
 echo "-------------------------------------------------------------"
 echo ""
 echo "Created By : sanndyrmdhn"
@@ -20,12 +25,21 @@ setprop debug.egl.force_taa false
 setprop debug.hwui.show_dirty_regions false
 setprop debug.hwui.use_buffer_age true
 setprop debug.hwui.skip_empty_damage true
+setprop debug.hwui.target_cpu_time_percent 100
+setprop debug.hwui.use_hint_manager true
 setprop debug.hwui.skia_tracing_enabled false
 setprop debug.hwui.trace_gpu_resources false
 setprop debug.skia.threaded_mode true
 setprop debug.graphics.game_default_frame_rate.disabled true
 setprop debug.sf.enable_transaction_tracing false
 setprop debug.sf.enable_adpf_cpu_hint true
+setprop debug.sf.auto_latch_unsignaled true
+setprop debug.sf.disable_client_composition_cache 0
+
+echo "Applying Power Mode (Performance)..."
+cmd power set-adaptive-power-saver-enabled false 2>/dev/null
+cmd power set-fixed-performance-mode-enabled true 2>/dev/null
+cmd power set-mode 0 2>/dev/null
 
 echo "Applying Memory & Activity Tweaks..."
 cmd settings put global background_process_limit -1
